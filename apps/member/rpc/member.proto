@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package member;
+option go_package = "./rpc";
+
+// Example请求
+message ExampleRequest {
+  string id = 1; // 请求ID
+}
+
+// Example响应
+message ExampleResponse {
+  int32 code = 1; // 状态码，0表示成功，非0表示失败
+  string message = 2; // 提示信息
+  string data = 3; // 返回数据
+}
+
+// 会员服务
+service MemberService {
+  // Example接口
+  rpc Example(ExampleRequest) returns (ExampleResponse);
+}

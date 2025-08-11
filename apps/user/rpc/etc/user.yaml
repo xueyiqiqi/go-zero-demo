@@ -1,0 +1,22 @@
+Name: user.rpc
+ListenOn: 127.0.0.1:8080
+
+Mysql:
+  DataSource: root:password@tcp(localhost:3306)/user_db?charset=utf8mb4&parseTime=true&loc=Asia%2FShanghai
+
+AuthUser:
+  JwtKey: 123456 # 请修改为安全的密钥
+
+# 会员服务配置
+MemberRpc:
+  Etcd:
+    Hosts:
+      - 127.0.0.1:2379
+    Key: member.rpc
+  NonBlock: true
+
+#Telemetry:
+#  Name: user.rpc
+#  Endpoint: http://jaeger:14268/api/traces
+#  Sampler: 1.0
+#  Batches: jaeger
